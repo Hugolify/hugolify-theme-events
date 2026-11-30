@@ -28,6 +28,8 @@ params:
           material_icons: event
           material_symbols: event
           lucide: calendar
+        path: "{{year}}/{{slug}}"
+        slug: "{{year}}-{{slug}}"
         sortable_fields: [date, title]
         summary: "{{title}} - {{date | date('YYYY-MM-DD')}}"
 
