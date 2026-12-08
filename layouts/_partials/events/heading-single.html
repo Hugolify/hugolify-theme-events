@@ -1,9 +1,22 @@
+{{- /* A hero carrying the title already holds the h1 of the page: the heading
+       then keeps the categories alone, and is left out without them (an empty
+       heading would still take a row of the grid). */ -}}
+{{- $categories := "" }}
+{{- $events_categories := "events/events_categories.html" }}
+{{- if templates.Exists ( printf "_partials/%s" $events_categories ) }}
+  {{- $categories = partial $events_categories . }}
+{{- end }}
+{{- $title := "" }}
+{{- if not (partial "func/HasHero.html" .) }}
+  {{- $title = .Title }}
+{{- end }}
+{{- if or (strings.TrimSpace $categories) $title }}
 <header class="heading" {{- partial "func/SetAnim.html" (dict "element" "heading") }}>
-  {{- $events_categories := "events/events_categories.html" }}
-  {{- if templates.Exists ( printf "_partials/%s" $events_categories ) }}
-    {{ partial $events_categories . }}
+  {{- with $categories }}
+    {{ . }}
   {{- end }}
-  {{- with .Title }}
+  {{- with $title }}
     <h1>{{ partial "func/PrepareHTML.html" . }}</h1>
   {{- end }}
 </header>
+{{- end }}
